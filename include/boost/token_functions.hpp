@@ -398,7 +398,7 @@ namespace boost{
       assigner::assign(start,next,tok);
 
       if (!return_partial_last_)
-        if (i < (c-1) )
+        if (i < c )
           return false;
 
       ++current_offset_;
