@@ -12,6 +12,7 @@
 #include <iterator>
 #include <string>
 #include <algorithm>
+#include <vector>
 #include <boost/tokenizer.hpp>
 #include <boost/array.hpp>
 
@@ -72,6 +73,20 @@ int main()
     offset_separator func(offsets.begin(),offsets.end());
     Tok t(test_string,func);
     BOOST_TEST(std::equal(t.begin(),t.end(),answer));
+  }
+
+  // Incomplete fields must be discarded even when only one character is missing.
+  {
+    const std::string test_string = "1225200";
+    typedef tokenizer<offset_separator> Tok;
+    boost::array<int,3> offsets = {{2,2,4}};
+    offset_separator func(offsets.begin(),offsets.end(),true,false);
+    Tok t(test_string,func);
+    std::vector<std::string> actual(t.begin(),t.end());
+    std::vector<std::string> answer;
+    answer.push_back("12");
+    answer.push_back("25");
+    BOOST_TEST(actual == answer);
   }
 
   // Use token_iterator_generator
